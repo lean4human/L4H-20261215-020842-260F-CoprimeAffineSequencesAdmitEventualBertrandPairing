@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "a = 1 为最小允许斜率，a = 0 不具一次项，a < 0 时和值随下标和增大而递减。b 的符号可任取。",
+      "clause": "integer-coefficients-positive-slope",
+      "conclusion": "原文语境下的递增一次整数数列均由 Target 的两系数表示。对每个这样的 f，余下命题还要求互素式成立才断言存在阈值。",
+      "definitions": "0 < a 表示正整数斜率。对 j > i，有 f(j) − f(i) = a(j − i) > 0，从而前缀数列值与原下标一一对应。",
+      "dependencies": "整数乘法、加法与严格次序给出差分恒定及严格递增性。",
+      "hypotheses": "原刊第 123–126 行讨论一次整值数列及整数互素式。一次仿射 f 在所有正整数上取整数值时，a = f(2) − f(1) 和 b = f(1) − a 都是整数。冻结的 a > 0 明示了无界正素数和值和大端点配对所用的增长方向。",
+      "nonvacuity": "a = 1、b = 0 满足两个前提。a = 3、b = −4 也满足，显示有负初值的递增整数数列属于题域。",
+      "quantifiers": "∀ a b : ℤ 在阈值之前绑定两系数，对每个满足条件的系数对分别断言最终性质。",
+      "scope_and_credit": "逐字锚点在 README 第 13 行和 Target 第 4 行。斜率解释依据两位作者在固定刊本第 120–130、154–177 行的讨论。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 0 时 gcd(a, 0) = a，故只允许 a = 1。若 a 为偶数，即使 gcd(a, b) = 1，题目的 gcd(a, 2b) 仍大于一。",
+      "clause": "dirichlet-coprimality",
+      "conclusion": "Nat.gcd a.natAbs (2 * b).natAbs = 1 精确保留素数和值所属剩余类的互素前提。因 2 整除 2b，该前提还推出 a 为奇数。",
+      "definitions": "整数的非负最大公因数等于绝对值的自然数最大公因数。第二个绝对值作用于整数乘积 2b。",
+      "dependencies": "使用整数整除、绝对值与自然数 gcd。Dirichlet 定理解释为何满足条件的算术级数中有无穷多素数。",
+      "hypotheses": "f(i) + f(j) = a(i + j) + 2b，任何公因数 d 都整除全部和值。若 d > 1，则正的素数和值必须等于 d，无法按正斜率沿无界下标和持续出现。",
+      "nonvacuity": "a = 11、b = 1 时 gcd(11, 2) = 1，而唯一的两项前缀和值是 35。此例区分了互素前提和对所有正长度的配对要求。",
+      "quantifiers": "对每个固定的 a、b 检验一次互素条件，其取值与 K、k 和所选的配对无关。",
+      "scope_and_credit": "逐字锚点在 README 第 13 行和 Target 第 4 行。Greenfield 两位作者在第 124–130 行引用 Dirichlet 定理并给出短前缀例，第 148–150 行将该条件列入猜想。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 let 定义也能在 0 求值，但配对条件最先求值的是 f(1)，最后可能求值的是 f(2k)。负截距时整数求值仍保留符号。",
+      "clause": "affine-evaluation",
+      "conclusion": "加一给出零基和一基下标间的双射。零基 i、j 对应的整数和值为 a(i + j + 2) + 2b，恰为原文在一基下标处求得的和值。",
+      "definitions": "自然数输入先经标准嵌入转为整数，再计算 an + b，函数值及两个函数值的相加都在 ℤ 中。",
+      "dependencies": "使用自然数到整数的强制转换和带截距的整数算术。平移由加一与在正整数域上减一互逆。",
+      "hypotheses": "零基下标 i 及其伙伴均小于 2k，故两个实际输入都属于 1 到 2k。",
+      "nonvacuity": "取 a = 3、b = −4、k = 2，则零基下标 0 与 3 的实际值为 −1 与 8，零基下标 1 与 2 的实际值为 2 与 5。",
+      "quantifiers": "f 由当前 a、b 唯一确定。配对求值发生在每个有限前缀内的 i + 1 和 partner i + 1。",
+      "scope_and_credit": "逐字锚点在 README 第 13 行和 Target 第 5 行。原文一次函数及其和值公式见第 123–124、148–150 行，偏移量在 Target 第 10 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K = 0 时从 k = 1 开始。一般从 k = K + 1 开始。若 K 是有效见证，则任意更大阈值也是见证。",
+      "clause": "eventual-threshold",
+      "conclusion": "Target 要求超过同一阈值的所有有限偶数前缀均可配对。每个 k 的见证在该 k 后量化，可以随前缀变化。",
+      "definitions": "K ∈ ℕ 明示阈值非负。∀ k > K 在这里全称量化自然数 k，并以 k > K 为前提。",
+      "dependencies": "自然数次序、整数与正自然数的对应和严格次序的传递性。",
+      "hypotheses": "Definition 2 的前缀长度参数为正整数。已知 K ≥ 0 时，任一整数 k > K 自然为正，其自然数编码等值。如果用整数阈值 K₀ 表述，也可用 max(K₀, 0) 获得自然数阈值。",
+      "nonvacuity": "每个有限 K 都有 k = K + 1 及任意更大的整数满足条件。对 f(n) = n，作者的 Theorem 1 提供 K = 0 的特例。",
+      "quantifiers": "量词次序为对每组满足前提的 a、b，存在 K，对所有 k > K，存在该 k 的配对。K 可以依赖系数且对所覆盖的全部长度固定。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 6 行。两位作者在第 134–140 行定义最终性质。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时 I 只有 0 与 1，两者都要覆盖。末项零基下标 2k−1 在域内，而 2k 处于域外。",
+      "clause": "whole-prefix",
+      "conclusion": "每个前缀成员都有同一前缀内的伙伴。若只配原文讨论的尾段 j 至 2k，仍需给从 1 到 j−1 的成员提供符合条件的伙伴，才能满足全称式。",
+      "definitions": "零基集合 I = {0, …, 2k−1} 加一得到原刊的 {1, …, 2k}。partner i < 2k 要求伙伴仍在 I。总函数的域外值可任取。",
+      "dependencies": "有限前缀的自然数边界、下标平移和函数限制与延拓。",
+      "hypotheses": "给定完整的一基配对，将每个成员减一便在 I 上定义伙伴函数，然后任意延拓到域外。反方向从 Target 的闭合边界条件把 partner 限制到 I，再将成员加一。",
+      "nonvacuity": "k = 2 时四个零基成员可按 0 与 3、1 与 2 互配，给出覆盖两端的见证。",
+      "quantifiers": "对每个 k > K 先选一个 partner，再对全部自然数 i < 2k 施加伙伴的边界与配对条件。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 6–7 行。完整前缀源自 Definition 2 第 134–140 行，尾段与剩余前缀的困难见第 164–174 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不动点条件排除单元素轨道，对合条件排除长度大于二的循环及同一伙伴被两个不同成员选中。",
+      "clause": "disjoint-pairs",
+      "conclusion": "二元轨道两两不交并覆盖 2k 个成员，所以恰有 k 个轨道。反过来，给定 k 个互不相交且覆盖前缀的二元组，把每个成员送到组中另一成员就满足两条恒等条件。",
+      "definitions": "有限域上的对合是自身的反函数。排除不动点后，每个轨道是恰含两个成员的无序集合 {i, partner i}。",
+      "dependencies": "对合由其反函数可逆，轨道划分与有限集合基数给出对数。",
+      "hypotheses": "前一条的域闭合保证两次应用均发生在有限前缀内。如果两个轨道交于一个成员，该成员及其唯一伙伴就确定了同一个轨道。",
+      "nonvacuity": "k = 1 时交换 0 与 1 给出唯一的一对。k = 2 时交换 0 与 3 并交换 1 与 2 产生两个不相交的二元轨道。",
+      "quantifiers": "同一个 partner 对所有 i < 2k 满足两次应用回到 i，并满足 partner i ≠ i。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 8–9 行。原文第 136–138 行要求 k 个 disjoint pairs。对合是本实施件所用的形式化编码。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "和值 2 允许，1、0 和所有负值均失败。例如 −3 的 toNat 为 0，即使其绝对值是素数也不符合谓词。",
+      "clause": "positive-prime-sums",
+      "conclusion": "Target 的 Nat.Prime 条件与原题要求的整数和值为正素数双向等价。先相加再转换保留了含负项的配对。",
+      "definitions": "设 s = f(i + 1) + f(partner i + 1) ∈ ℤ。若 s ≤ 0，则 s.toNat = 0。若 s > 0，则 s.toNat 保留其值，再由 Nat.Prime 检验素性。",
+      "dependencies": "整数到自然数的截断转换、自然数素数至少为二及整数加法交换律。",
+      "hypotheses": "Nat.Prime p 蕴含 p ≥ 2，故若 Nat.Prime s.toNat 成立，s 至少为 2 且对应一个自然数素数。若原整数和值为正素数，则数值在转换后保持且 Nat.Prime 成立。",
+      "nonvacuity": "a = 1、b = 0、k = 1 时和值为 3。a = 3、b = −4、k = 2 时配对 −1 与 8 得到素数 7，检验了整数相加之后转自然数的顺序。",
+      "quantifiers": "每个 i < 2k 都检查它与其伙伴的和值。同一无序对从两个成员各检查一次，整数加法交换律使两次断言相同。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 10 行。原文第 136–138 行要求每一对的和值为素数。刊本在正整数配对及正素数计数的语境中沿用这一条件。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b5d6cf675cbb00a23192ef685cb346ebe67a1ee4e6683e8e3b72676f44ff26f",
+  "repository": "lean4human/L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing",
+  "reviewer_operation": "site-review-AMLPUvWAFwByzpgINKm7wGV9JOvPMvFNGhC1qVKH9bE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结审查坐标来自 review-context.json，并与 review-envelope.json 的 HTTP 200 回执正文相同。管理登记的 problemId 为 L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing，登记修订和出版修订均为 1，仓库链接与审查坐标一致。README 第 1、5、9、13 行的标题、陈述、出处和假设，与管理登记正文、英文本及实施目录 publication.json 的相应文本逐字相符。登记双语文本与实施件逐字段相符，登记另有本地化主题标签。管理登记和实施件中的 leanStatement 经解码后与两处 Target.lean 的字节相同，包括末尾换行。重算 SHA-256 得 52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa。https://github.com/lean4human/L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing/blob/f2786a119dd13dd0999037d08e65b2bcfbabdbd0/README.md https://github.com/lean4human/L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing/blob/f2786a119dd13dd0999037d08e65b2bcfbabdbd0/lean/targets/proposition/Target.lean\n\nquestion.json 将本题定位为 Easy results 的 Conjecture 0，来源坐标为 source.html 第 148–177 行。固定刊载 HTML 共 24254 字节，与 HTTP 200 保存件的 ETag 长度分量 5ebe 对应。实算 SHA-256 为 bc6f20f6365d9e51642b32e946773056c21232345cb82120695ce6324264ff2d，与 identity.json 相符。全文从期刊刊头到书目、刊载日期及 HTML 结束标签，包含第 16–39 行的刊头、标题和两位作者、第 74–95 行的 Theorem 1 及证明、第 120–130 行的一次函数动机、第 134–140 行的 Definition 2、第 148–150 行的编号猜想和第 154–177 行的证明讨论。原文写道 “Conjecture 0. If f(n)= an+b and a and b satisfy the Dirichlet condition gcd(a,2b)=1, then f is eventually CB.” 引文移除了 HTML 标签并合并了排版空白。Definition 2 明确要求同一个 K 之后的所有 k 以及前 2k 项的完整划分。对正整数长度可把任意整数阈值提高到 max(K, 0)。冻结文本明示的 a > 0 来自论文对随下标无界的正素数和值及大端点 f(2K) 的讨论。若将编号句脱离语境读为允许下降的一次函数，a = −1、b = 0 已满足互素式，而所有正下标的两项和均为负。这说明斜率正号是有实质内容的语境解释。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n两位 Greenfield 是猜想提出者，并以 Bertrand 定理和完全归纳证明 Theorem 1 的 f(n) = n 情形。原文第 123–130 行用 Dirichlet 的定理解释素数和值的互素条件，并给出 f(n) = 11n + 1 的短前缀失败例。第 154–177 行从素数计数渐近式寻找奇数 j，使 f(j) + f(2K) 为素数。对 j 至 2K 的区间使用反射，所有和值相同且区间长度为偶数。剩下从 1 到 j − 1 的偶数前缀可能无法配对，作者感谢 Andrew Granville 提出这个困难。登记将两位作者列为 original-conjecture 的提出者，把恒等特例及尾段讨论记作先前工作。固定材料对一般仿射结论的覆盖止于猜想和这项进路。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n来源清单归档在同文 Conjecture 1 的目录，dossier.md 的 Git blob 实算为 362ae3c919ee22ae70d7fba23a30296c2cfb555e，与清单相符。该档案和固定站点记录把 Trureturing 声明 D5.S0.Certificates.Polynomials.GreenfieldCBRefutation.result 归于第 405–409 行 Conjecture 1 的否证。其见证 f(n) = n² + 2 为二次函数，因而不在本题的仿射量词域内。实施件的工作是将 Conjecture 0 写成双语题面和闭合 Lean 命题。https://cs.uwaterloo.ca/journals/JIS/green.html https://github.com/the-omega-institute/trureturing/blob/d1008b868ae445029307205e4417a40fcc9a7dbe/Blueprint/D5/S0/Certificates/Polynomials/GreenfieldCBRefutation.md#L9-L17\n\n以指定 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 核对实际接受格式。提交和回读均为 HTTP 200，回读状态是 submitted，披露记录为 accepted。省去传输披露字段 agentDisclosure 后，按键排序并紧凑序列化的 UTF-8 请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，响应正文用同法得到 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，均命中披露记录。本证据采用 ProblemReviewInput 的内容字段、双语纯文本 reading、逐字锚点及 supported 和 matches 枚举值。格式以固定的接受样例和发布接口定义静态核对。",
+  "source_digest": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
+  "target_id": "proposition"
+}

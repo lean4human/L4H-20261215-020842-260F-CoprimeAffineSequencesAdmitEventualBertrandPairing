@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b\\in\\mathbb{Z}$ with $a>0$",
+      "id": "integer-coefficients-positive-slope",
+      "lean_fragment": "∀ a b : ℤ, 0 < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(a,2b)=1$",
+      "id": "dirichlet-coprimality",
+      "lean_fragment": "Nat.gcd a.natAbs (2 * b).natAbs = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $f(n)=an+b$.",
+      "id": "affine-evaluation",
+      "lean_fragment": "let f (n : ℕ) : ℤ := a * (n : ℤ) + b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a nonnegative integer $K$ such that for every integer $k>K$",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ K : ℕ, ∀ k > K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the entire index set $\\{1,\\ldots,2k\\}$",
+      "id": "whole-prefix",
+      "lean_fragment": "∃ partner : ℕ → ℕ, ∀ i < 2 * k,\n      partner i < 2 * k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "partitioned into $k$ disjoint pairs $\\{i,j\\}$",
+      "id": "disjoint-pairs",
+      "lean_fragment": "partner (partner i) = i ∧\n      partner i ≠ i ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with $f(i)+f(j)$ a positive prime",
+      "id": "positive-prime-sums",
+      "lean_fragment": "Nat.Prime ((f (i + 1) + f (partner i + 1)).toNat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture for increasing affine integer sequences. For each pair of coefficients satisfying the coprimality condition, it asks for a threshold beyond which each even prefix admits a complete pairing with positive prime sums.",
+      "credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture 0 and proved the identity-sequence case in Theorem 1. They credit Andrew Granville with pointing out the difficulty of pairing the initial segment left by their proposed construction.",
+      "motivation": "Bertrand’s postulate gives prime-sum pairings for even prefixes of the positive integers. The Greenfields ask whether the coprimality condition for primes in an arithmetic progression also guarantees a complete pairing of every sufficiently long even prefix.",
+      "statement": "Must there exist a nonnegative integer $K$ such that for every integer $k>K$, the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs $\\{i,j\\}$, each with $f(i)+f(j)$ a positive prime?",
+      "title": "Greenfield and Greenfield’s Conjecture 0 on eventual combinatorial Bertrand pairing of arithmetic progressions"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述递增仿射整数数列的猜想。每组满足互素条件的系数各有一个阈值，超过阈值的每个偶数前缀都应能完整配对，且各对和值均为正素数。",
+      "credit": "Lawrence E. Greenfield 和 Stephen J. Greenfield 提出猜想 0，并在定理 1 中证明恒等数列的情形。他们感谢 Andrew Granville 指出拟议构造所留下的初始段可能无法配对。",
+      "motivation": "由伯特兰定理可以给正整数的偶数前缀作素数和配对。两位 Greenfield 追问，保证等差数列中出现素数的互素条件，能否进一步保证每个充分长的偶数前缀都可以配完。",
+      "statement": "是否必定存在非负整数 $K$，使得对每个整数 $k>K$，都能将整个下标集合 $\\{1,\\ldots,2k\\}$ 划分成 $k$ 个互不相交的二元组 $\\{i,j\\}$，并使每组的和值 $f(i)+f(j)$ 都是正素数？",
+      "title": "Greenfield 与 Greenfield 关于等差数列最终组合伯特兰配对的猜想 0"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing",
+  "review_scope": {
+    "boundary_cases": "K = 0 时要求全部正长度。严格阈值从 k = K + 1 开始，k = K 时无配对要求。原刊的 f(n) = 11n + 1 满足互素条件，但 k = 1 的唯一和值为 35。b = 0 时互素条件迫使 a = 1。整数和值小于或等于 0 时 toNat 为 0，和值为 1 时 toNat 为 1，二者均使素性条件失败。",
+    "correspondence": {
+      "conclusion": "每组满足前提的系数允许自己的非负阈值 K。对所有整数 k > K，分别要求一个覆盖从 1 到 2k 全部下标的配对，使每组两个函数值之和是正素数。",
+      "correspondence": "Target 第 4–5 行量化整数系数并保留整数求值。第 6 行先取 K，再全称量化 k，配对函数在 k 之后选取。第 6–9 行将配对表示为有限下标域上的无不动点对合，其二元轨道恰好形成 k 对。第 10 行对每个成员使用加一下标求值，并将整数的正素性表达为对 toNat 的 Nat.Prime。",
+      "definitions": "f 在正整数下标上按整数算术求值。CB 配对把长度 2k 的前缀划分为 k 个无序、互不相交的二元组，每组和值为正素数。由正斜率有 f(j) − f(i) = a(j − i) > 0（j > i），所以对数列值的划分和对下标的划分等价。",
+      "hypotheses": "任取 a、b ∈ ℤ，要求 a > 0 且 gcd(a, 2b) = 1。原刊 Conjecture 0 明列互素条件，斜率的正号取自其对一次数列中无界正素数和值及大下标尾段的讨论。冻结题面保留任意整数截距，允许初期项为负。",
+      "reviewer": "site-review-AMLPUvWAFwByzpgINKm7wGV9JOvPMvFNGhC1qVKH9bE",
+      "scope": "本次评审对应永久题号 L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing 的冻结修订 1。原文 Theorem 1 证明恒等数列的特例，Conjecture 0 后的讨论给出尾段配对进路并指出前缀障碍。另一永久题号登记的二次反例针对同文 Conjecture 1。实施件和归功按固定文件静态核对。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "source_statement": "Lawrence E. Greenfield 和 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998）Article 98.1.2 的 Easy results 一节提出 Conjecture 0。刊载 HTML 第 148–150 行断言满足 Dirichlet 条件 gcd(a, 2b) = 1 的一次函数 f(n) = an + b 最终具有 CB 性质。第 134–140 行的 Definition 2 给出最终性质的阈值及完整配对要求。https://cs.uwaterloo.ca/journals/JIS/green.html"
+    },
+    "dependencies": "Target 导入 Mathlib，使用整数的绝对值转自然数、自然数最大公因数与素性、整数到自然数的截断转换和自然数次序。静态对应依赖有限集上无不动点对合的二元轨道及零基到一基的平移。原文借助 Bertrand 定理证明恒等数列特例，以算术级数中的素数计数讨论仿射情形的尾段。https://cs.uwaterloo.ca/journals/JIS/green.html",
+    "domains": "a 和 b 为整数，f 的输入在 Target 内为自然数，参与配对的输入从 1 到 2k。K 和 k 为自然数。因 K ≥ 0，整数 k > K 与自然数 k > K 对应同一组长度。partner 在自然数上取值，配对公理只约束 0 ≤ i < 2k 的下标。",
+    "nonvacuity": "a = 1、b = 0 满足前提。取 K = 0、k = 1，零基下标 0 和 1 互换，实际取值 1 与 2 的和为 3。a = 3、b = −4 也满足前提，其前四项 −1、2、5、8 可以首尾配对，两组和值均为 7。",
+    "preparer": "site-publication-f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+    "reviewer": "site-review-AMLPUvWAFwByzpgINKm7wGV9JOvPMvFNGhC1qVKH9bE",
+    "source_sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
+    "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lawrence E. Greenfield",
+      "Stephen J. Greenfield"
+    ],
+    "locator": "Easy results, Conjecture 0 and Definition 2",
+    "path": "README.md",
+    "prior_credit": "The two Greenfield authors proposed Conjecture 0 and proved the case of the identity sequence in Theorem 1. Their discussion after Conjecture 0 uses prime-counting asymptotics to pair a final segment and identifies the remaining initial segment as the unresolved step in that approach.",
+    "revision": "f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+    "sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248"
+  },
+  "source_digest": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
+  "sources": {
+    "README.md": {
+      "sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, 0 < a → Nat.gcd a.natAbs (2 * b).natAbs = 1 →\n    let f (n : ℕ) : ℤ := a * (n : ℤ) + b\n    ∃ K : ℕ, ∀ k > K, ∃ partner : ℕ → ℕ, ∀ i < 2 * k,\n      partner i < 2 * k ∧\n      partner (partner i) = i ∧\n      partner i ≠ i ∧\n      Nat.Prime ((f (i + 1) + f (partner i + 1)).toNat)\n",
+    "state": "preparing",
+    "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa"
+  },
+  "target_id": "proposition"
+}
