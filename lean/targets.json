@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa",
-      "source": {
-        "revision": "f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
-        "path": "README.md",
-        "sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
-        "authors": [
-          "Lawrence E. Greenfield",
-          "Stephen J. Greenfield"
-        ],
-        "locator": "Easy results, Conjecture 0 and Definition 2",
-        "prior_credit": "The two Greenfield authors proposed Conjecture 0 and proved the case of the identity sequence in Theorem 1. Their discussion after Conjecture 0 uses prime-counting asymptotics to pair a final segment and identifies the remaining initial segment as the unresolved step in that approach."
-      },
       "reading": {
         "en": {
           "statement": "Must there exist a nonnegative integer $K$ such that for every integer $k>K$, the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs $\\{i,j\\}$, each with $f(i)+f(j)$ a positive prime?",
@@ -36,7 +23,44 @@
           "title": "Greenfield 与 Greenfield 关于等差数列最终组合伯特兰配对的猜想 0",
           "value": "猜想检验等差数列中出现素数的互素条件，能否进一步保证每个充分长的偶数前缀都具备完整配对。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "K = 0 时要求全部正长度。严格阈值从 k = K + 1 开始，k = K 时无配对要求。原刊的 f(n) = 11n + 1 满足互素条件，但 k = 1 的唯一和值为 35。b = 0 时互素条件迫使 a = 1。整数和值小于或等于 0 时 toNat 为 0，和值为 1 时 toNat 为 1，二者均使素性条件失败。",
+        "correspondence": {
+          "conclusion": "每组满足前提的系数允许自己的非负阈值 K。对所有整数 k > K，分别要求一个覆盖从 1 到 2k 全部下标的配对，使每组两个函数值之和是正素数。",
+          "correspondence": "Target 第 4–5 行量化整数系数并保留整数求值。第 6 行先取 K，再全称量化 k，配对函数在 k 之后选取。第 6–9 行将配对表示为有限下标域上的无不动点对合，其二元轨道恰好形成 k 对。第 10 行对每个成员使用加一下标求值，并将整数的正素性表达为对 toNat 的 Nat.Prime。",
+          "definitions": "f 在正整数下标上按整数算术求值。CB 配对把长度 2k 的前缀划分为 k 个无序、互不相交的二元组，每组和值为正素数。由正斜率有 f(j) − f(i) = a(j − i) > 0（j > i），所以对数列值的划分和对下标的划分等价。",
+          "hypotheses": "任取 a、b ∈ ℤ，要求 a > 0 且 gcd(a, 2b) = 1。原刊 Conjecture 0 明列互素条件，斜率的正号取自其对一次数列中无界正素数和值及大下标尾段的讨论。冻结题面保留任意整数截距，允许初期项为负。",
+          "reviewer": "site-review-AMLPUvWAFwByzpgINKm7wGV9JOvPMvFNGhC1qVKH9bE",
+          "scope": "本次评审对应永久题号 L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing 的冻结修订 1。原文 Theorem 1 证明恒等数列的特例，Conjecture 0 后的讨论给出尾段配对进路并指出前缀障碍。另一永久题号登记的二次反例针对同文 Conjecture 1。实施件和归功按固定文件静态核对。https://cs.uwaterloo.ca/journals/JIS/green.html",
+          "source_statement": "Lawrence E. Greenfield 和 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998）Article 98.1.2 的 Easy results 一节提出 Conjecture 0。刊载 HTML 第 148–150 行断言满足 Dirichlet 条件 gcd(a, 2b) = 1 的一次函数 f(n) = an + b 最终具有 CB 性质。第 134–140 行的 Definition 2 给出最终性质的阈值及完整配对要求。https://cs.uwaterloo.ca/journals/JIS/green.html"
+        },
+        "dependencies": "Target 导入 Mathlib，使用整数的绝对值转自然数、自然数最大公因数与素性、整数到自然数的截断转换和自然数次序。静态对应依赖有限集上无不动点对合的二元轨道及零基到一基的平移。原文借助 Bertrand 定理证明恒等数列特例，以算术级数中的素数计数讨论仿射情形的尾段。https://cs.uwaterloo.ca/journals/JIS/green.html",
+        "domains": "a 和 b 为整数，f 的输入在 Target 内为自然数，参与配对的输入从 1 到 2k。K 和 k 为自然数。因 K ≥ 0，整数 k > K 与自然数 k > K 对应同一组长度。partner 在自然数上取值，配对公理只约束 0 ≤ i < 2k 的下标。",
+        "evidence": {
+          "audit_sha256": "150fdec78534779248c46844a36667a95868f2afd524b6e2f1e31018e6fc040a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b5d6cf675cbb00a23192ef685cb346ebe67a1ee4e6683e8e3b72676f44ff26f"
+        },
+        "nonvacuity": "a = 1、b = 0 满足前提。取 K = 0、k = 1，零基下标 0 和 1 互换，实际取值 1 与 2 的和为 3。a = 3、b = −4 也满足前提，其前四项 −1、2、5、8 可以首尾配对，两组和值均为 7。",
+        "preparer": "site-publication-f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+        "reviewer": "site-review-AMLPUvWAFwByzpgINKm7wGV9JOvPMvFNGhC1qVKH9bE",
+        "source_sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
+        "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa"
+      },
+      "source": {
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Easy results, Conjecture 0 and Definition 2",
+        "path": "README.md",
+        "prior_credit": "The two Greenfield authors proposed Conjecture 0 and proved the case of the identity sequence in Theorem 1. Their discussion after Conjecture 0 uses prime-counting asymptotics to pair a final segment and identifies the remaining initial segment as the unresolved step in that approach.",
+        "revision": "f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+        "sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248"
+      },
+      "state": "ready",
+      "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa"
     }
   }
 }
