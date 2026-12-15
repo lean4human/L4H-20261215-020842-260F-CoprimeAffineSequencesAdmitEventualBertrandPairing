@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-020842-260F-CoprimeAffineSequencesAdmitEventualBertrandPairing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "52a0db4ba8368b8f0fc75ec10b2e86f296238556ee34b04bb9f2c6150aeaa9fa",
+      "source": {
+        "revision": "f2786a119dd13dd0999037d08e65b2bcfbabdbd0",
+        "path": "README.md",
+        "sha256": "37e6d5c435e83e0417b90ea96415448a933c567b42158ef509eaa2b5e9c4a248",
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Easy results, Conjecture 0 and Definition 2",
+        "prior_credit": "The two Greenfield authors proposed Conjecture 0 and proved the case of the identity sequence in Theorem 1. Their discussion after Conjecture 0 uses prime-counting asymptotics to pair a final segment and identifies the remaining initial segment as the unresolved step in that approach."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must there exist a nonnegative integer $K$ such that for every integer $k>K$, the entire index set $\\{1,\\ldots,2k\\}$ can be partitioned into $k$ disjoint pairs $\\{i,j\\}$, each with $f(i)+f(j)$ a positive prime?",
+          "title": "Greenfield and Greenfield’s Conjecture 0 on eventual combinatorial Bertrand pairing of arithmetic progressions",
+          "value": "The conjecture asks whether the familiar coprimality condition for finding primes in one arithmetic progression also guarantees a complete pairing of every sufficiently long even prefix."
+        },
+        "zh": {
+          "statement": "是否必定存在非负整数 $K$，使得对每个整数 $k>K$，都能将整个下标集合 $\\{1,\\ldots,2k\\}$ 划分成 $k$ 个互不相交的二元组 $\\{i,j\\}$，并使每组的和值 $f(i)+f(j)$ 都是正素数？",
+          "title": "Greenfield 与 Greenfield 关于等差数列最终组合伯特兰配对的猜想 0",
+          "value": "猜想检验等差数列中出现素数的互素条件，能否进一步保证每个充分长的偶数前缀都具备完整配对。"
+        }
+      }
+    }
+  }
 }
